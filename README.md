@@ -61,8 +61,9 @@ copied over but not referenced.
 
 - Phone and email in the Contact section are now `tel:` / `mailto:` links
   (plain text in WordPress).
-- The mobile menu adds a “Book Now” button (the header button is hidden
-  ≤768px in the original theme, leaving mobile with no booking CTA).
+- The mobile menu adds a “Book Now” button so a booking CTA stays
+  reachable from the overlay (the hero “Book a session” button is the
+  primary CTA; the header CTA was removed as redundant).
 - Therapy grid goes 4 → 2 → 1 columns instead of WP’s abrupt 4 → 1 at 781px.
 - Anchor scrolling is smooth (`scroll-behavior: smooth`) with a
   `prefers-reduced-motion` opt-out.

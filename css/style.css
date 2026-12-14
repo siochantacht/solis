@@ -258,17 +258,6 @@ ul {
     justify-content: flex-end;
     gap: 1.5rem;
 }
-.site-header .btn-book {
-    padding-top: var(--space-xxsmall);
-    padding-bottom: var(--space-xxsmall);
-    padding-left: var(--space-xsmall);
-    padding-right: var(--space-xsmall);
-    font-size: var(--fs-xsmall);
-    font-weight: 700;
-    text-transform: uppercase;
-    white-space: nowrap;
-}
-
 .main-nav ul {
     display: flex;
     gap: 2rem;
@@ -438,7 +427,7 @@ ul {
     border-radius: 8px;
     padding: 50px 40px;
     text-align: center;
-    background: #fff;
+    background: var(--cream);
 }
 .price-card h3 {
     font-size: var(--fs-large);
@@ -556,7 +545,7 @@ ul {
     font-weight: 600;
 }
 .site-footer h3 .dot {
-    color: var(--primary);
+    color: var(--gold);
 }
 .site-footer h4 {
     color: #fff;
@@ -585,11 +574,6 @@ ul {
 @media (max-width: 900px) {
     .therapies-grid {
         grid-template-columns: repeat(2, 1fr);
-    }
-}
-@media (max-width: 768px) {
-    .site-header .btn-book {
-        display: none;
     }
 }
 @media (max-width: 781px) {

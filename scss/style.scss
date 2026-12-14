@@ -313,17 +313,6 @@ ul {
         justify-content: flex-end;
         gap: $block-gap;
     }
-
-    .btn-book {
-        padding-top: var(--space-xxsmall);
-        padding-bottom: var(--space-xxsmall);
-        padding-left: var(--space-xsmall);
-        padding-right: var(--space-xsmall);
-        font-size: var(--fs-xsmall);
-        font-weight: 700;
-        text-transform: uppercase;
-        white-space: nowrap;
-    }
 }
 
 .main-nav {
@@ -524,7 +513,7 @@ ul {
     border-radius: 8px;
     padding: 50px 40px;
     text-align: center;
-    background: #fff;
+    background: var(--cream);
 
     h3 {
         font-size: var(--fs-large);
@@ -703,19 +692,12 @@ ul {
 }
 
 // ---------- Responsive ----------
-// WP stacks .wp-block-columns at <=781px; theme hides the header
-// BOOK NOW button at <=768px; WP navigation switches to a hamburger
-// overlay at <600px. Faithful breakpoints kept below, with the
+// WP stacks .wp-block-columns at <=781px; WP navigation switches to a
+// hamburger overlay at <600px. Faithful breakpoints kept below, with the
 // therapy/testimonial grids collapsing a little earlier for readability.
 @media (max-width: 900px) {
     .therapies-grid {
         grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 768px) {
-    .site-header .btn-book {
-        display: none; // superbthemes-navigation-004 rule in original theme
     }
 }
 
