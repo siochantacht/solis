@@ -1,0 +1,637 @@
+:root {
+    --primary: #10b981;
+    --primary-hover: #059669;
+    --mono-1: #1f2937;
+    --mono-2: #4b5563;
+    --mono-4: #ecfdf5;
+    --base: #f8fbf9;
+    --dark: #1a1a1a;
+    --cream: #f3efe9;
+    --gold: #c9a962;
+    --space-xxsmall: clamp(5px, 1vw, 10px);
+    --space-xsmall: clamp(10px, 2vw, 20px);
+    --space-small: clamp(20px, 4vw, 40px);
+    --space-medium: clamp(30px, 6vw, 60px);
+    --space-large: clamp(40px, 8vw, 80px);
+    --space-xlarge: clamp(50px, 10vw, 100px);
+    --space-xxlarge: clamp(60px, 12vw, 120px);
+    --fs-body: clamp(14px, calc(0.875rem + ((1vw - 3.2px) * 0.682)), 20px);
+    --fs-small: clamp(16px, calc(1rem + ((1vw - 3.2px) * 0.227)), 18px);
+    --fs-xsmall: 16px;
+    --fs-body-sm: clamp(14px, calc(0.875rem + ((1vw - 3.2px) * 0.227)), 16px);
+    --fs-lead: clamp(14px, calc(0.875rem + ((1vw - 3.2px) * 0.455)), 18px);
+    --fs-medium: clamp(18px, calc(1.125rem + ((1vw - 3.2px) * 0.227)), 20px);
+    --fs-large: clamp(24px, calc(1.5rem + ((1vw - 3.2px) * 0.909)), 32px);
+    --fs-xlarge: clamp(32px, calc(2rem + ((1vw - 3.2px) * 1.818)), 48px);
+    --fs-xxlarge: clamp(40px, calc(2.5rem + ((1vw - 3.2px) * 2.727)), 64px);
+    --fs-price: clamp(27.894px, calc(1.743rem + ((1vw - 3.2px) * 2.285)), 48px);
+    --fs-card-h: clamp(
+        16.834px,
+        calc(1.052rem + ((1vw - 3.2px) * 1.042)),
+        26px
+    );
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--base);
+    color: #000;
+    font-family: "Open Sans", sans-serif;
+    font-size: var(--fs-body);
+    line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: "Bodoni Moda", Georgia, serif;
+    line-height: 1.4;
+    color: var(--mono-1);
+    font-weight: 400;
+    margin: 0;
+}
+
+h1 {
+    font-size: var(--fs-xlarge);
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: clamp(25.014px, 1.563rem + (1vw - 3.2px) * 1.93, 42px);
+    line-height: 1.2;
+}
+
+p {
+    margin: 0;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    vertical-align: bottom;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+a:hover,
+a:focus-visible {
+    text-decoration: underline;
+}
+
+ul {
+    margin: 0;
+    padding-left: 1.5em;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+}
+
+.section {
+    padding: var(--space-xlarge) var(--space-small);
+    scroll-margin-top: 0;
+}
+
+.skip-link {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+.skip-link:focus {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    display: block;
+    padding: 15px 23px 14px;
+    background: #ddd;
+    color: #444;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--primary);
+    color: #000;
+    border: 0;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: var(--fs-small);
+    font-weight: 600;
+    line-height: inherit;
+    padding: calc(0.667em + 2px) calc(1.333em + 2px);
+    text-decoration: none;
+    cursor: pointer;
+}
+.btn:visited {
+    color: #000;
+}
+.btn:hover,
+.btn:focus-visible,
+.btn:active {
+    background: var(--primary-hover);
+    color: #000;
+    text-decoration: none;
+}
+.btn.btn-block {
+    display: block;
+    width: 100%;
+    text-align: center;
+}
+.btn.btn-uppercase {
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 14px;
+}
+
+.eyebrow {
+    color: var(--primary) !important;
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.section-head {
+    max-width: 800px;
+    margin: 0 auto 60px;
+    text-align: center;
+}
+.section-head h2 {
+    font-size: var(--fs-xlarge);
+    margin-block: 16px 24px;
+}
+.section-head .lead {
+    color: var(--mono-2);
+    font-size: var(--fs-lead);
+}
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+    padding-bottom: var(--space-xxlarge);
+}
+.hero__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    opacity: 0.6;
+}
+.hero__inner {
+    position: relative;
+    z-index: 1;
+}
+.hero__content {
+    text-align: center;
+    padding: var(--space-xxlarge) var(--space-small) 0;
+    max-width: 900px;
+    margin-inline: auto;
+}
+.hero h1 {
+    color: #fff;
+    font-size: var(--fs-xxlarge);
+    margin-bottom: 15px;
+}
+.hero .hero-sub {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: var(--fs-small);
+    margin-top: 0;
+}
+.hero .btn {
+    margin-top: 40px;
+    text-transform: uppercase;
+}
+.hero .btn strong {
+    font-weight: 700;
+}
+
+.site-header {
+    padding: var(--space-xsmall) var(--space-small);
+}
+.site-header__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin-inline: auto;
+}
+.site-header__logo {
+    flex-basis: 25%;
+}
+.site-header__logo a {
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-size: clamp(15.747px, 0.984rem + (1vw - 3.2px) * 0.938, 24px);
+    font-weight: 600;
+    color: #fff;
+}
+.site-header__right {
+    flex-basis: 75%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1.5rem;
+}
+.site-header .btn-book {
+    padding-top: var(--space-xxsmall);
+    padding-bottom: var(--space-xxsmall);
+    padding-left: var(--space-xsmall);
+    padding-right: var(--space-xsmall);
+    font-size: var(--fs-xsmall);
+    font-weight: 700;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.main-nav ul {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: var(--fs-small);
+}
+.main-nav a {
+    color: #fff;
+}
+
+.nav-toggle {
+    display: none;
+    background: none;
+    border: 0;
+    color: #fff;
+    padding: 8px;
+    cursor: pointer;
+}
+
+.mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.97);
+    color: #fff;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+}
+.mobile-menu.is-open {
+    display: flex;
+}
+.mobile-menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    font-size: 24px;
+}
+.mobile-menu li {
+    margin-block: 1rem;
+}
+.mobile-menu a {
+    font-family: "Bodoni Moda", Georgia, serif;
+}
+.mobile-menu__close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: none;
+    border: 0;
+    color: #fff;
+    font-size: 32px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.about {
+    background: var(--mono-4);
+}
+.about__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    align-items: center;
+}
+.about figure {
+    margin: 0;
+    text-align: center;
+}
+.about figure img {
+    border-radius: 8px;
+    width: 100%;
+}
+.about figure figcaption {
+    color: #555;
+    font-size: 13px;
+    margin-top: 0.5em;
+}
+.about .eyebrow {
+    text-align: left;
+}
+.about h2 {
+    font-size: var(--fs-xlarge);
+    margin-block: 16px 24px;
+}
+.about p,
+.about ul {
+    color: var(--mono-2);
+    font-size: var(--fs-body-sm);
+    margin-bottom: 1.5rem;
+}
+.about ul {
+    margin-bottom: 0;
+}
+.about li {
+    margin-bottom: 0.5em;
+}
+
+.therapies-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    text-align: center;
+}
+.therapies-grid .service-icon img {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+}
+.therapies-grid h3 {
+    font-size: var(--fs-card-h);
+    margin: 15px 0 12px;
+}
+.therapies-grid p {
+    color: var(--mono-2);
+    font-size: var(--fs-xsmall);
+}
+
+.testimonials {
+    background: var(--dark);
+    color: #fff;
+}
+.testimonials h2 {
+    color: #fff;
+}
+.testimonials .section-head {
+    margin-bottom: 60px;
+}
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.testimonial-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 30px;
+}
+.testimonial-card .stars {
+    color: #fcb900;
+    font-size: var(--fs-lead);
+}
+.testimonial-card blockquote {
+    margin: 20px 0 30px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: var(--fs-small);
+    font-style: italic;
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    align-items: stretch;
+}
+
+.price-card {
+    border-radius: 8px;
+    padding: 50px 40px;
+    text-align: center;
+    background: #fff;
+}
+.price-card h3 {
+    font-size: var(--fs-large);
+    margin-bottom: 8px;
+}
+.price-card .price-sub {
+    color: var(--mono-2);
+    font-size: var(--fs-xsmall);
+    margin-bottom: 24px;
+}
+.price-card__amounts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+.price-card .amount {
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--primary);
+    font-size: var(--fs-price);
+    margin-bottom: 0;
+}
+.price-card .amount-label {
+    color: var(--mono-2);
+    font-size: 14px;
+    margin: 0 0 30px;
+}
+.price-card .btn {
+    margin-top: 30px;
+    font-size: 14px;
+}
+.price-card--featured {
+    background: var(--dark);
+    color: #fff;
+}
+.price-card--featured h3 {
+    color: #fff;
+}
+.price-card--featured .price-sub,
+.price-card--featured .amount-label {
+    color: rgba(255, 255, 255, 0.7);
+}
+.price-card--featured .btn {
+    margin-top: 43px;
+}
+
+.contact {
+    background: var(--cream);
+}
+.contact__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+.contact h2 {
+    font-size: var(--fs-xlarge);
+    margin-bottom: 24px;
+}
+.contact .contact-intro {
+    color: var(--mono-2);
+    font-size: var(--fs-small);
+    margin-bottom: 40px;
+}
+.contact .contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+.contact .contact-list dt {
+    font-weight: 700;
+}
+.contact .contact-list dd {
+    margin: 0;
+    color: var(--mono-2);
+    font-size: var(--fs-xsmall);
+}
+.contact .contact-list a {
+    color: var(--mono-2);
+}
+.contact .contact-list a:hover {
+    color: var(--primary-hover);
+}
+.contact__card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 40px;
+    align-self: center;
+}
+.contact__card h3 {
+    font-size: var(--fs-medium);
+    margin-bottom: 10px;
+}
+.contact__card .btn {
+    margin-top: 30px;
+    padding-block: 18px;
+    letter-spacing: 2px;
+}
+
+.site-footer {
+    background: var(--dark);
+    color: #fff;
+    padding: var(--space-large) var(--space-small);
+}
+.site-footer__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 50px;
+    max-width: 1200px;
+    margin-inline: auto;
+}
+.site-footer h3 {
+    color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(17.905px, 1.119rem + (1vw - 3.2px) * 1.147, 28px);
+    font-weight: 600;
+}
+.site-footer h3 .dot {
+    color: var(--primary);
+}
+.site-footer h4 {
+    color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: var(--fs-lead);
+    font-weight: 500;
+    margin-bottom: 24px;
+}
+.site-footer p,
+.site-footer li {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+}
+.site-footer .footer-blurb {
+    margin-block: 20px 24px;
+    line-height: 1.8;
+}
+.site-footer ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+@media (max-width: 900px) {
+    .therapies-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 768px) {
+    .site-header .btn-book {
+        display: none;
+    }
+}
+@media (max-width: 781px) {
+    .about__grid,
+    .pricing-grid,
+    .contact__grid,
+    .site-footer__grid,
+    .testimonials-grid {
+        grid-template-columns: 1fr;
+    }
+    .about figure {
+        max-width: 480px;
+        margin-inline: auto;
+    }
+}
+@media (max-width: 599px) {
+    .main-nav {
+        display: none;
+    }
+    .nav-toggle {
+        display: block;
+    }
+    .site-header__logo {
+        flex-basis: 80%;
+    }
+    .site-header__right {
+        flex-basis: 20%;
+    }
+    .therapies-grid {
+        grid-template-columns: 1fr;
+    }
+    .price-card {
+        padding: 40px 24px;
+    }
+    .contact__card {
+        padding: 32px 24px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/*# sourceMappingURL=style.css.map */
